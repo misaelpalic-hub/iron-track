@@ -102,5 +102,14 @@ function importData(){let f=document.getElementById('importFile').files[0];if(!f
 function clearData(){if(confirm('Alle gespeicherten Trainings unwiderruflich löschen? Exportiere vorher eine Sicherung.')){data={workouts:[]};save();toast('Trainingsdaten gelöscht.')}}  
 document.getElementById('today').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});  
 renderAll();drawTimer();  
-</script>  
+</script> 
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("IRON TRACK bereit!"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
 </body></html>
