@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>IRON TRACK</title>
+<style>
+:root{--bg:#101113;--panel:#1a1c20;--panel2:#22252a;--line:#30343b;--text:#f4f4f4;--muted:#a5a9b1;--red:#ed343b;--red2:#ff555b;--green:#57d69a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:86px}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#1d2025,#111214);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:12px;letter-spacing:3px;color:var(--red2);font-weight:900}.brand b{color:#fff;font-size:23px;letter-spacing:1px;display:block;margin-top:3px}
+.headerline{display:flex;align-items:center;justify-content:space-between}.date{color:var(--muted);font-size:12px;margin-top:7px}
+main{max-width:760px;margin:auto;padding:18px}
+h1{font-size:25px;margin:4px 0 3px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+p{margin:5px 0;color:var(--muted)}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.hero{background:linear-gradient(130deg,#38191c,#1b1d21 70%);border-color:#653034}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border-radius:13px;padding:13px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--red);color:white;font-weight:750;font-size:14px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button.small{padding:8px 10px;font-size:12px}
+button:active{transform:scale(.98)}.full{width:100%}
+.pill{display:inline-block;background:#332124;color:#ff8589;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:750}
+.exercise{padding:13px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}
+input,select{background:#101215;color:var(--text);border:1px solid #41464f;border-radius:9px;padding:10px;width:100%;font:inherit;min-width:0}
+label{font-size:12px;color:var(--muted);display:block;margin:7px 0 4px}
+.setrow{display:grid;grid-template-columns:38px 1fr 1fr 40px;gap:7px;align-items:center;margin:7px 0}.setnum{color:var(--muted);text-align:center;font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#17191d;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:var(--muted);padding:7px 5px;font-size:11px;flex:1;border-radius:9px}nav button.active{color:#fff;background:#332124}nav .ico{font-size:19px;display:block}
+.view{display:none}.view.active{display:block}.empty{text-align:center;padding:24px 10px;color:var(--muted)}
+.timer{font-size:42px;font-weight:900;text-align:center;letter-spacing:2px;margin:8px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#292d33;border:1px solid #555d68;padding:10px 15px;border-radius:10px;display:none;z-index:20}
+@media(min-width:650px){main{padding:24px}.grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="headerline"><div><div class="brand">YOUR TRAINING. YOUR PROGRESS.<b>IRON TRACK</b></div><div class="date" id="today"></div></div><span class="pill">PERSONAL TRACKER</span></div></header>
+<main>
+<section class="view active" id="dashboard">
+ <div class="hero card"><span class="pill">STAY STRONG</span><h1>Dein Training beginnt hier.</h1><p>Jede Wiederholung zählt. Verfolge deine Leistung und bleib dran.</p><button class="full" onclick="show('plan')">Training auswählen →</button></div>
+ <div class="grid">
+  <div class="stat"><strong id="weekCount">0</strong><span>Einheiten diese Woche</span></div>
+  <div class="stat"><strong id="totalCount">0</strong><span>Trainings insgesamt</span></div>
+  <div class="stat"><strong id="volume">0</strong><span>Bewegtes Gewicht (kg)</span></div>
+  <div class="stat"><strong id="streak">0</strong><span>Trainingstage in Folge</span></div>
+ </div>
+ <div class="card"><div class="row between"><h2>Dein Trainingssplit</h2><span class="tiny">4 TAGE / WOCHE</span></div><div id="dashDays"></div></div>
+ <div class="card"><h2>Letztes Training</h2><div id="lastWorkout" class="empty">Noch keine Trainings gespeichert.</div></div>
+</section>
+<section class="view" id="plan">
+ <h1>Trainingsplan</h1><p>Vier Einheiten für Muskelaufbau und Kraft.</p><div id="planDays"></div>
+</section>
+<section class="view" id="session">
+ <div class="row between"><div><span class="pill">AKTIVES TRAINING</span><h1 id="sessionTitle">Training</h1></div><button class="secondary small" onclick="show('plan')">Zurück</button></div>
+ <div class="card"><div class="row between"><div><div class="tiny">PAUSENTIMER</div><div class="timer" id="timer">01:30</div></div><div><button onclick="startTimer()">Start</button><button class="secondary" onclick="stopTimer()">Stopp</button></div></div><div class="row"><button class="secondary small" onclick="setTimer(60)">60 s</button><button class="secondary small" onclick="setTimer(90)">90 s</button><button class="secondary small" onclick="setTimer(120)">120 s</button></div></div>
+ <div class="card"><div class="row between"><h2>Übungen & Sätze</h2><span class="tiny">Gewicht in kg</span></div><div id="sessionExercises"></div></div>
+ <button class="full" onclick="finishWorkout()">Training abschließen & speichern</button>
+</section>
+<section class="view" id="history"><h1>Trainingshistorie</h1><p>Deine abgeschlossenen Einheiten.</p><div id="historyList"></div></section>
+<section class="view" id="stats"><h1>Statistik</h1><p>Deine bisherige Trainingsleistung.</p><div class="grid"><div class="stat"><strong id="statSessions">0</strong><span>Einheiten</span></div><div class="stat"><strong id="statSets">0</strong><span>Absolvierte Sätze</span></div><div class="stat"><strong id="statVolume">0 kg</strong><span>Gesamtvolumen</span></div><div class="stat"><strong id="statExercises">0</strong><span>Übungen trainiert</span></div></div><div class="card"><h2>Dein Fortschritt</h2><div id="progressText" class="empty">Schließe dein erstes Training ab, um Statistiken zu sehen.</div></div></section>
+<section class="view" id="settings"><h1>Einstellungen & Daten</h1><div class="card"><h2>Trainingsdaten sichern</h2><p>Exportiere deine Trainingshistorie als JSON-Datei. Bewahre die Datei sicher auf.</p><button class="full" onclick="exportData()">Daten exportieren</button><hr><h3>Sicherung wiederherstellen</h3><p>Importiere eine zuvor exportierte IRON-TRACK-Datei.</p><input type="file" id="importFile" accept=".json,application/json"><button class="full secondary" style="margin-top:9px" onclick="importData()">Sicherung importieren</button></div><div class="card"><h2>Speicherung</h2><p>Deine Trainingsdaten werden lokal in diesem Browser auf diesem Gerät gespeichert. Sie werden nicht automatisch synchronisiert.</p><span class="pill">LOKALE SPEICHERUNG</span></div><div class="card"><h2>Hinweis</h2><p>Wenn du Browserdaten löschst oder die App-Daten entfernst, können lokale Trainingsdaten verloren gehen. Exportiere regelmäßig eine Sicherung.</p><button class="ghost full" onclick="clearData()">Alle Trainingsdaten löschen</button></div></section>
+</main>
+<nav>
+<button class="active" data-view="dashboard" onclick="show('dashboard')"><span class="ico">⌂</span>Start</button>
+<button data-view="plan" onclick="show('plan')"><span class="ico">▤</span>Plan</button>
+<button data-view="history" onclick="show('history')"><span class="ico">◷</span>Historie</button>
+<button data-view="stats" onclick="show('stats')"><span class="ico">▥</span>Statistik</button>
+<button data-view="settings" onclick="show('settings')"><span class="ico">⚙</span>Daten</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='ironTrackDataV1';
+const plans=[
+ {name:'Tag 1 – Oberkörper (Kraft)',focus:'Brust, Rücken, Schultern, Arme',ex:[['Bankdrücken',3,6],['Langhantelrudern',3,6],['Schulterdrücken',3,8],['Latzug',3,8],['Trizepsdrücken',2,10],['Bizepscurls',2,10]]},
+ {name:'Tag 2 – Unterkörper (Kraft)',focus:'Beine und Rumpf',ex:[['Kniebeugen',3,6],['Rumänisches Kreuzheben',3,8],['Beinpresse',3,10],['Beinbeuger',3,10],['Wadenheben',3,12],['Plank',3,30]]},
+ {name:'Tag 3 – Oberkörper (Muskelaufbau)',focus:'Brust, Rücken, Schultern, Arme',ex:[['Schrägbankdrücken Kurzhantel',3,10],['Kabelrudern',3,10],['Butterfly',3,12],['Latzug eng',3,12],['Seitheben',3,15],['Hammer Curls',2,12],['Trizeps am Kabel',2,12]]},
+ {name:'Tag 4 – Unterkörper (Muskelaufbau)',focus:'Beine und Rumpf',ex:[['Beinpresse',3,12],['Beinstrecker',3,12],['Beinbeuger sitzend',3,12],['Ausfallschritte',2,10],['Wadenheben',3,15],['Crunches',3,15]]}
+];
+let data=load(),activePlan=0,timerSeconds=90,timerInterval=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{workouts:[]}}catch(e){return{workouts:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='history')renderHistory();if(id==='stats')renderStats();window.scrollTo(0,0)}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2300)}
+function startPlan(i){activePlan=i;document.getElementById('sessionTitle').textContent=plans[i].name;document.getElementById('sessionExercises').innerHTML=plans[i].ex.map((e,j)=>`<div class="exercise"><div class="row between"><div class="grow"><b>${e[0]}</b><div class="tiny">${e[1]} Sätze · Ziel ${e[2]} ${e[2]===30?'Sek.':'Wdh.'}</div></div><button class="secondary small" onclick="addSet(${j})">+ Satz</button></div><div id="sets${j}">${Array.from({length:e[1]},(_,k)=>setMarkup(j,k,e[2])).join('')}</div></div>`).join('');show('session')}
+function setMarkup(j,k,reps){return `<div class="setrow"><span class="setnum">${k+1}</span><input type="number" min="0" step="0.5" placeholder="kg" aria-label="Gewicht ${j}-${k}" class="weight"><input type="number" min="0" placeholder="${reps}" aria-label="Wiederholungen ${j}-${k}" class="reps"><button class="secondary small" onclick="this.parentElement.remove()">×</button></div>`}
+function addSet(j){let el=document.getElementById('sets'+j);el.insertAdjacentHTML('beforeend',setMarkup(j,el.children.length,plans[activePlan].ex[j][2]))}
+function finishWorkout(){let exercises=[];plans[activePlan].ex.forEach((e,j)=>{let sets=[...document.querySelectorAll('#sets'+j+' .setrow')].map(r=>({weight:Number(r.querySelector('.weight').value)||0,reps:Number(r.querySelector('.reps').value)||0})).filter(s=>s.weight||s.reps);if(sets.length)exercises.push({name:e[0],sets})});if(!exercises.length){toast('Bitte trage mindestens einen Satz ein.');return}data.workouts.unshift({id:Date.now(),date:new Date().toISOString(),plan:plans[activePlan].name,exercises});save();stopTimer();show('history');toast('Training gespeichert! Stark!')}
+function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{timerSeconds--;drawTimer();if(timerSeconds<=0){stopTimer();toast('Pause vorbei – weiter geht’s!');if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
+function stopTimer(){clearInterval(timerInterval);timerInterval=null}
+function setTimer(s){stopTimer();timerSeconds=s;drawTimer()}
+function drawTimer(){document.getElementById('timer').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0')}
+function renderPlan(){document.getElementById('planDays').innerHTML=plans.map((p,i)=>`<div class="card"><div class="row between"><span class="pill">TRAININGSTAG ${i+1}</span><span class="tiny">${p.ex.length} Übungen</span></div><h2 style="margin-top:10px">${p.name}</h2><p>${p.focus}</p><div class="tiny">${p.ex.map(e=>e[0]).join(' · ')}</div><button class="full" style="margin-top:13px" onclick="startPlan(${i})">Training starten</button></div>`).join('')}
+function renderHistory(){let el=document.getElementById('historyList');if(!data.workouts.length){el.innerHTML='<div class="card empty">Noch keine Trainings gespeichert.</div>';return}el.innerHTML=data.workouts.map(w=>`<div class="card"><div class="row between"><b>${w.plan}</b><span class="tiny">${new Date(w.date).toLocaleDateString('de-DE')}</span></div>${w.exercises.map(e=>`<div class="exercise"><b>${e.name}</b><div class="tiny">${e.sets.map(s=>(s.weight?s.weight+' kg × ':'')+s.reps+' Wdh.').join(' · ')}</div></div>`).join('')}<button class="ghost small" onclick="deleteWorkout(${w.id})">Einheit löschen</button></div>`).join('')}
+function deleteWorkout(id){if(confirm('Dieses Training wirklich löschen?')){data.workouts=data.workouts.filter(w=>w.id!==id);save();renderHistory()}}
+function totals(){let sets=0,volume=0,exercises=new Set();data.workouts.forEach(w=>w.exercises.forEach(e=>{exercises.add(e.name);e.sets.forEach(s=>{sets++;volume+=s.weight*s.reps})}));return{sets,volume,exercises:exercises.size}}
+function renderStats(){let t=totals();document.getElementById('statSessions').textContent=data.workouts.length;document.getElementById('statSets').textContent=t.sets;document.getElementById('statVolume').textContent=Math.round(t.volume).toLocaleString('de-DE')+' kg';document.getElementById('statExercises').textContent=t.exercises;document.getElementById('progressText').textContent=data.workouts.length?`Du hast ${data.workouts.length} Trainings absolviert und insgesamt ${t.sets} Sätze protokolliert. Weiter so!`:'Schließe dein erstes Training ab, um Statistiken zu sehen.'}
+function renderDash(){let now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(now.getDate()-((now.getDay()+6)%7));let week=data.workouts.filter(w=>new Date(w.date)>=monday);let t=totals();document.getElementById('weekCount').textContent=week.length;document.getElementById('totalCount').textContent=data.workouts.length;document.getElementById('volume').textContent=Math.round(t.volume).toLocaleString('de-DE');let days=new Set(data.workouts.map(w=>new Date(w.date).toDateString()));let streak=0,d=new Date();while(days.has(d.toDateString())){streak++;d.setDate(d.getDate()-1)}document.getElementById('streak').textContent=streak;document.getElementById('dashDays').innerHTML=plans.map((p,i)=>`<div class="row between" style="padding:9px 0;border-top:1px solid var(--line)"><div><b>${p.name}</b><div class="tiny">${p.ex.length} Übungen</div></div><button class="secondary small" onclick="startPlan(${i})">Start</button></div>`).join('');let last=data.workouts[0];document.getElementById('lastWorkout').textContent=last?`${last.plan} · ${new Date(last.date).toLocaleDateString('de-DE')}`:'Noch keine Trainings gespeichert.'}
+function renderAll(){renderDash();renderPlan();renderHistory();renderStats()}
+function exportData(){let blob=new Blob([JSON.stringify({app:'IRON TRACK',version:1,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-track-sicherung.json';a.click();URL.revokeObjectURL(a.href);toast('Sicherung exportiert.')}
+function importData(){let f=document.getElementById('importFile').files[0];if(!f){toast('Bitte zuerst eine JSON-Datei auswählen.');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.workouts))throw Error();data={workouts:x.workouts};save();toast('Sicherung wiederhergestellt.')}catch(e){toast('Datei ist keine gültige IRON-TRACK-Sicherung.')}};r.readAsText(f)}
+function clearData(){if(confirm('Alle gespeicherten Trainings unwiderruflich löschen? Exportiere vorher eine Sicherung.')){data={workouts:[]};save();toast('Trainingsdaten gelöscht.')}}
+document.getElementById('today').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderAll();drawTimer();
+</script>
+</body></html>
