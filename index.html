@@ -51,30 +51,14 @@ data.custom=data.custom||[];
 data.plans=data.plans||planDefs;
 data.hidden=data.hidden||[];
 let active=0,seconds=90,tick=null;
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.v===id));window.scrollTo(0,0);if(id==='library')renderLibrary();if(id==='history')renderHistory();if(id==='stats')renderStats()}
-function allExercises(){return [...catalog,...data.custom]}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function imgUrl(id,frame){return id?BASE+id+'/'+frame+'.webp':''}
-function renderLibrary(){
-let el=document.getElementById('librarylist');
-let all=allExercises();
-el.innerHTML=visibleExercises().map(e=>{
-let i=all.indexOf(e);
-return `<div class="card">
-<div class="exhead">
-<img class="eximg" loading="lazy" src="${exerciseImage(e)}" alt="${esc(e.name)}" onerror="this.style.visibility='hidden'">
-<div class="grow">
-<b>${esc(e.name)}</b>
-<div class="tiny">${esc(e.desc||'Eigene Übung')}</div>
-<span class="tag">${e.custom?'Eigene Übung':'Trainingsübung'}</span>
-</div>
-</div>
-<div class="actions">
-<button class="secondary" onclick="editExercise(${i})">Bearbeiten</button>
-<button class="danger" onclick="deleteExercise(${i})">Löschen</button>
-<button class="secondary" onclick="showExercise(${i})">Anleitung</button>
-</div>
-</div>`;
-}).join('');
-}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.v===id));window.scrollTo(0,0);if(id==='library')renderLibrary();if(id==='history')renderHistory();if(id==='stats')renderStats()}
+function allExercises(){return [...catalog,...data.custom]}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function imgUrl(id,frame){return id?BASE+id+'/'+frame+'.webp':''}
+function exerciseImage(e,frame='start'){return e&&e.id?imgUrl(e.id,frame):'';}
+function renderLibrary(){let el=document.getElementById('librarylist');let all=allExercises();el.innerHTML=visibleExercises().map(e=>{let i=all.indexOf(e);return `<div class="card"><div class="exhead"><img class="eximg" loading="lazy" src="${exerciseImage(e)}" alt="${esc(e.name)}" onerror="this.style.visibility='hidden'"><div class="grow"><b>${esc(e.name)}</b><div class="tiny">${esc(e.desc||'Eigene Übung')}</div><span class="tag">${e.custom?'Eigene Übung':'Trainingsübung'}</span></div></div><div class="actions"><button class="secondary" onclick="editExercise(${i})">Bearbeiten</button><button class="danger" onclick="deleteExercise(${i})">Löschen</button><button class="secondary" onclick="showExercise(${i})">Anleitung</button></div></div>`;}).join('');}
 function imagePair(e){return `<div class="frames"><img loading="lazy" src="${exerciseImage(e,'start')}" alt="${esc(e.name)} – Startposition" onerror="this.style.display='none'"><img loading="lazy" src="${exerciseImage(e,'end')}" alt="${esc(e.name)} – Endposition" onerror="this.style.display='none'"></div>`}
 function renderLibrary(){let el=document.getElementById('librarylist');el.innerHTML=allExercises().map((e,i)=>`<div class="card"><div class="exhead"><img class="eximg" loading="lazy" src="${exerciseImage(e)}" alt="${esc(e.name)}" onerror="this.style.visibility='hidden'"><div class="grow"><b>${esc(e.name)}</b><div class="tiny">${esc(e.desc||'Eigene Übung')}</div><span class="tag">${e.custom?'Eigene Übung':'Trainingsübung'}</span></div></div><div class="actions"><button class="secondary" onclick="editExercise(${i})">Bearbeiten</button><button class="danger" onclick="deleteExercise(${i})">Löschen</button><button class="secondary" onclick="showExercise(${i})">Anleitung</button></div></div>`).join('')}
 function addExercise(){let n=document.getElementById('newname').value.trim(),d=document.getElementById('newdesc').value.trim();if(!n)return toast('Bitte einen Namen eingeben.');if(allExercises().some(e=>e.name.toLowerCase()===n.toLowerCase()))return toast('Diese Übung gibt es bereits.');data.custom.push({name:n,sets:3,min:8,max:12,rest:90,desc:d||'Sauber und kontrolliert ausführen.',how:['Ausgangsposition stabil einnehmen.','Bewegung langsam und kontrolliert ausführen.','Kontrolliert in die Ausgangsposition zurückkehren.'],mistakes:'Keinen Schwung verwenden.',cue:'Ruhig atmen.',id:'',custom:true});document.getElementById('newname').value='';document.getElementById('newdesc').value='';save();renderLibrary();toast('Übung hinzugefügt.')}
