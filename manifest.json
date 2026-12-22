@@ -1,9 +1,27 @@
+
 {
+  "id": "./",
   "name": "IRON TRACK",
   "short_name": "IRON TRACK",
-  "start_url": "./index.html",
+  "description": "Dein persönlicher Trainings-Tracker",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#101113",
   "theme_color": "#111214",
-  "description": "Dein persönlicher Trainings-Tracker"
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
