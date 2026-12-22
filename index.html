@@ -13,7 +13,7 @@
 <section id="settings" class="view"><h1>Einstellungen & Daten</h1><div class="card"><h2>Sicherung</h2><button class="full" onclick="exportData()">Trainingsdaten exportieren</button><label>Sicherung auswählen</label><input type="file" id="importfile" accept="application/json"><button class="full secondary" style="margin-top:8px" onclick="importData()">Sicherung importieren</button></div><div class="card"><h2>Speicherung</h2><p>Deine Trainingsdaten bleiben lokal auf diesem Gerät. Sie werden nicht automatisch zwischen Geräten synchronisiert. Regelmäßig exportieren.</p><p class="tiny">Die App verwendet weiterhin den bisherigen Speicher-Schlüssel ironTrackDataV1, damit vorhandene Trainingshistorien erhalten bleiben.</p></div></section>
 </main><nav><button data-v="dashboard" class="active" onclick="show('dashboard')">⌂<br>Start</button><button data-v="plan" onclick="show('plan')">▤<br>Plan</button><button data-v="library" onclick="show('library')">＋<br>Übungen</button><button data-v="history" onclick="show('history')">◷<br>Historie</button><button data-v="stats" onclick="show('stats')">▥<br>Statistik</button><button data-v="settings" onclick="show('settings')">⚙<br>Daten</button></nav><div class="toast" id="toast"></div>
 <script>
-const KEY='ironTrackDataV1';
+const KEY='ironTrackDataV2';
 const BASE='https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/';
 const catalog=[
 {name:'Brustpresse',sets:3,min:8,max:12,rest:120,kind:'push',id:'machine-chest-press',desc:'Brust und Trizeps. Sitzhöhe so einstellen, dass die Griffe etwa auf mittlerer Brusthöhe liegen.',how:['Rücken und Kopf an das Polster legen, Füße fest aufstellen.','Griffe kontrolliert nach vorne drücken, ohne die Ellbogen hart durchzustrecken.','Langsam zurückführen, bis eine angenehme Dehnung entsteht.'],mistakes:'Schultern hochziehen, Schwung holen oder zu tief absenken.',cue:'Ausatmen beim Drücken, einatmen beim Zurückführen.'},
@@ -40,7 +40,17 @@ const catalog=[
 {name:'Pallof Press',sets:2,min:10,max:12,rest:60,kind:'core',id:'pallof-press',desc:'Anti-Rotationsübung für die Rumpfstabilität.',how:['Seitlich zum Kabel stehen, Griff vor der Brust halten.','Arme nach vorne strecken, ohne den Oberkörper drehen zu lassen.','Zur Brust zurückführen und Seite wechseln.'],mistakes:'Becken oder Schultern drehen sich zum Kabel.',cue:'Ruhig weiteratmen und Bauch rundum anspannen.'}
 ];
 const planDefs=[{name:'Tag 1 – Brust',focus:'Brust · Schultern · Bauch',ex:['Brustpresse','Schrägbankdrücken Kurzhanteln','Butterfly Maschine','Schulterdrücken Maschine','Seitheben Kurzhanteln','Kabel-Crunch']},{name:'Tag 2 – Rücken',focus:'Rücken · hintere Schultern',ex:['Latzug zur Brust','Brustgestütztes Rudern','Sitzendes Kabelrudern','Reverse Butterfly','Face Pulls']},{name:'Tag 4 – Arme',focus:'Bizeps · Trizeps · Bauch',ex:['Bizepscurls Kurzhanteln','Trizepsdrücken am Kabel','Hammercurls','Trizeps Überkopf am Kabel','Kabel-Crunch','Dead Bug']},{name:'Tag 5 – Beine',focus:'Beine · Gesäß · Rumpfstabilität',ex:['Beinpresse','Beinbeuger sitzend','Beinstrecker','Hip Thrust Maschine','Wadenheben','Pallof Press']}];
-let data;try{data=JSON.parse(localStorage.getItem(KEY))||{workouts:[]}}catch(e){data={workouts:[]}}data.workouts=data.workouts||[];data.custom=data.custom||[];data.plans=planDefs;let active=0,seconds=90,tick=null;
+let data;
+try{
+data=JSON.parse(localStorage.getItem(KEY))||{workouts:[],custom:[],plans:planDefs,hidden:[]};
+}catch(e){
+data={workouts:[],custom:[],plans:planDefs,hidden:[]};
+}
+data.workouts=data.workouts||[];
+data.custom=data.custom||[];
+data.plans=data.plans||planDefs;
+data.hidden=data.hidden||[];
+let active=0,seconds=90,tick=null;
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2300)}function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.v===id));window.scrollTo(0,0);if(id==='library')renderLibrary();if(id==='history')renderHistory();if(id==='stats')renderStats()}
 function allExercises(){return [...catalog,...data.custom]}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function imgUrl(id,frame){return id?BASE+id+'/'+frame+'.webp':''}
 function exerciseImage(e,frame='start'){let id=e.id||'bench-press';let aliases={'incline-dumbbell-press':'incline-bench-press','machine-chest-press':'bench-press','chest-fly-machine':'incline-dumbbell-fly','seated-cable-row':'bent-over-row','reverse-fly':'bent-over-row','triceps-pushdown':'close-grip-bench-press','hammer-curl':'biceps-curl','overhead-triceps-extension':'close-grip-bench-press','seated-leg-curl':'leg-curl','hip-thrust':'glute-bridge','standing-calf-raise':'dumbbell-calf-raise','pallof-press':'band-external-rotation','dead-bug':'dead-bug'};return imgUrl(aliases[id]||id,frame)}
