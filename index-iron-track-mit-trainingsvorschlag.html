@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<link rel="manifest" href="./manifest.json">
+<title>IRON TRACK</title>
+<style>
+:root{--bg:#101113;--panel:#1a1c20;--panel2:#24272d;--line:#343840;--txt:#f3f4f6;--muted:#a5a9b2;--accent:#d7ff3f;--red:#ff6b6b;--green:#73e0a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:94px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:#141414;font-weight:750}button.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}button.danger{background:#492529;color:#ffd9dc;border:1px solid #71363d}button.small{padding:7px 10px;font-size:13px}.top{padding:22px 18px 14px;max-width:900px;margin:auto}.brand{font-weight:950;letter-spacing:2px;font-size:24px}.brand span{color:var(--accent)}.sub,.tiny{color:var(--muted);font-size:12px}.wrap{max-width:900px;margin:auto;padding:0 14px}.view{display:none}.view.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:24px;margin:8px 0 14px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 6px}.metric{font-size:26px;font-weight:850}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metricbox{background:var(--panel2);border-radius:14px;padding:13px}.pill{display:inline-block;background:#30352a;color:var(--accent);padding:4px 9px;border-radius:30px;font-size:12px;font-weight:700}.exercise{border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#17191d}.nav{position:fixed;bottom:0;left:0;right:0;background:#17191df2;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:var(--muted);padding:7px 5px;font-size:11px;flex:1}.nav button.active{color:var(--accent)}.nav b{display:block;font-size:18px}.note{border-left:3px solid var(--accent);padding:9px 12px;background:#242820;border-radius:8px;color:#e8eddb;font-size:13px}.hidden{display:none!important}.empty{text-align:center;padding:24px;color:var(--muted)}.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px;width:min(100%,650px);max-height:92vh;overflow:auto}.sheet input,.sheet textarea,.sheet select{margin-bottom:9px}.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.history-item{padding:10px 0;border-bottom:1px solid var(--line)}.exercise-frames{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.exercise-frame{background:#111317;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;min-width:0}.exercise-frame img{width:100%;height:190px;display:block;object-fit:contain;border-radius:8px}.exercise-frame{overflow:hidden}.exercise-frame .img-fallback{display:none;color:var(--muted);font-size:11px;padding:24px 4px}.exercise-frame span{font-size:11px;color:var(--muted);display:block}.steps{margin:8px 0 0;padding-left:19px;color:#d9dce2;font-size:13px}.steps li{margin:4px 0}.mistake{font-size:12px;color:#ffc2a8;background:#30231f;border-radius:9px;padding:8px 10px;margin-top:8px}.altbox,.progression{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:11px;background:#202329}.progression{background:#22291b;border-color:#53612e;font-size:13px}.progression strong{display:block;color:var(--accent);margin-bottom:5px}.status-good{color:var(--green)}.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.setbox{background:#111317;border:1px solid var(--line);border-radius:10px;padding:8px}.setbox b{font-size:12px;color:var(--muted)}label{display:block;font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#111317;border:1px solid #444953;color:var(--txt);border-radius:10px;padding:10px;margin-top:4px;min-width:0}input[type=number]{padding:9px}.setbox input{padding:8px;font-size:14px}.accordion-toggle{width:100%;background:transparent;color:var(--txt);padding:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}.accordion-toggle .arrow{color:var(--accent);font-size:18px;transition:transform .15s}.exercise-body{display:none}.exercise.open .exercise-body{display:block}.exercise.open .arrow{transform:rotate(180deg)}.muted{color:var(--muted)}.toast{display:none;position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#30352a;color:var(--accent);padding:10px 16px;border:1px solid #53612e;border-radius:12px;z-index:20;max-width:90%;text-align:center}.bar{height:8px;background:#343840;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.nav{left:50%;transform:translateX(-50%);width:min(900px,100%);border-radius:16px 16px 0 0}.sets{max-width:620px}}
+
+.timer-card{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.timer-box{background:#111317;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.timer-value{font-size:clamp(25px,7vw,34px);font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:1px;margin:4px 0}
+.timer-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.timer-controls button{flex:1;min-width:75px}
+.timer-running{border-color:#718a25;box-shadow:0 0 0 1px #718a2533}
+.rest-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rest-actions button{flex:1;min-width:120px}
+@media(max-width:420px){.timer-card{grid-template-columns:1fr}.sets{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="between"><div><div class="brand">IRON <span>TRACK</span></div><div class="sub">TRAIN SMART. GET STRONGER.</div></div><span class="pill" id="cycleBadge">Woche 1 · Ramp-up</span></div></header>
+<main class="wrap">
+<section id="dashboard" class="view active"><h1>Dashboard</h1><div class="grid">
+<div class="metricbox"><div class="tiny">Trainings diese Woche</div><div class="metric" id="weekCount">0/4</div></div><div class="metricbox"><div class="tiny">Absolvierte Einheiten</div><div class="metric" id="totalCount">0</div></div><div class="metricbox"><div class="tiny">Körpergewicht</div><div class="metric" id="dashWeight">98,9 <small>kg</small></div></div><div class="metricbox"><div class="tiny">Körperfett</div><div class="metric" id="dashFat">15,4 <small>%</small></div></div></div>
+<div class="card"><div class="between"><h2>Nächste Einheit</h2><span class="pill">4-Tage-Split</span></div><div id="nextWorkout"></div></div>
+<div class="card"><h2>Dein 3-Wochen-Block</h2><div class="grid"><div class="metricbox"><b>Woche 1</b><p class="tiny">Ramp-up · sauber einsteigen</p></div><div class="metricbox"><b>Woche 2</b><p class="tiny">Overload · Fortschritt</p></div><div class="metricbox"><b>Woche 3</b><p class="tiny">Deload · Belastung senken</p></div><div class="metricbox"><b>Danach</b><p class="tiny">Gewichte neu bewerten</p></div></div></div>
+<div class="note">Double Progression: Erst Wiederholungen steigern. Wenn du in allen Arbeitssätzen das obere Ende des Bereichs mit mindestens 2 RIR und sauberer Technik erreichst, empfiehlt IRON TRACK eine kleine Gewichtserhöhung.</div><div class="card"><h2>Leistungsstatus</h2><div id="dashboardAnalysis"></div></div></section>
+<section id="plan" class="view"><div class="between"><h1>Trainingsplan</h1><button onclick="openPlanEditor()">+ Trainingstag</button></div><div id="planContent"></div></section>
+<section id="session" class="view"><h1>Training starten</h1><div class="card"><label>Trainingstag<select id="sessionDay"></select></label><div class="tiny">Gewicht (kg) und Wiederholungen werden für jeden Satz getrennt erfasst. RIR = mögliche saubere Wiederholungen im Tank.</div></div><div class="card">
+<div class="between"><b>Trainings- und Pausentimer</b><span class="tiny">Manueller Pausenstart</span></div>
+<div class="timer-card">
+<div class="timer-box" id="trainingTimerBox"><div class="tiny">TRAININGSDAUER</div><div class="timer-value" id="trainingTimer">00:00:00</div><div class="timer-controls"><button id="startTrainingBtn" onclick="startTrainingTimer()">Training starten</button><button class="secondary" onclick="pauseTrainingTimer()" id="pauseTrainingBtn">Anhalten</button></div></div>
+<div class="timer-box" id="restTimerBox"><div class="tiny">PAUSEN-COUNTDOWN</div><div class="timer-value" id="restTimer">00:00</div><div class="timer-controls"><button onclick="startRestTimerFromCurrent()">Pause starten</button><button class="secondary" onclick="stopRestTimer()">Stop</button></div><div class="tiny" id="restTimerHint">Pausenlänge aus der Übung übernehmen oder manuell starten.</div></div>
+</div>
+</div>
+<div id="sessionContent"></div><button id="saveWorkout" style="width:100%">Training speichern</button></section>
+<section id="library" class="view"><div class="between"><h1>Übungsbibliothek</h1><button onclick="openExercise()">+ Übung</button></div><input id="searchExercise" placeholder="Übung suchen …"><div id="libraryContent"></div></section>
+<section id="history" class="view"><h1>Trainingsverlauf</h1><div id="historyContent"></div></section>
+<section id="stats" class="view"><h1>Fortschritt</h1><div class="grid"><div class="metricbox"><div class="tiny">Muskelmasse</div><div class="metric" id="statMuscle">48,2 kg</div></div><div class="metricbox"><div class="tiny">Viszeralfett</div><div class="metric">7</div></div><div class="metricbox"><div class="tiny">Grundumsatz</div><div class="metric">2.177 kcal</div></div><div class="metricbox"><div class="tiny">InBody Score</div><div class="metric">95/100</div></div></div><div class="card"><h2>Körperwerte</h2><p class="tiny">Ausgangswerte vom 22.11.2026. Neue Messungen werden im Dashboard übernommen.</p><div id="measurements"></div><button class="secondary" onclick="addMeasurement()">+ Messung hinzufügen</button></div><div class="card"><h2>Trainingsfortschritt je Übung</h2><div id="progressContent"></div></div><div class="card"><h2>Belastungssteuerung</h2><div id="deloadAnalysis"></div></div></section>
+<section id="settings" class="view"><h1>Einstellungen</h1><div class="card"><h2>Daten sichern</h2><p class="tiny">Alle Trainingsdaten bleiben lokal auf diesem Gerät. Schlüssel: ironTrackDataV3.</p><div class="footer-actions"><button onclick="exportData()">Export herunterladen</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importieren</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div><div class="card"><h2>Trainingsregeln</h2><p>Grundübungen: 120–150 Sekunden Pause. Isolationsübungen: 60–90 Sekunden. Meist 1–3 RIR.</p><p class="tiny">Bei Schmerzen oder auffälligen Beschwerden Übung abbrechen und Belastung anpassen.</p></div></section>
+</main>
+<nav class="nav"><button class="active" data-view="dashboard"><b>⌂</b>Start</button><button data-view="plan"><b>▤</b>Plan</button><button data-view="session"><b>＋</b>Training</button><button data-view="library"><b>▦</b>Übungen</button><button data-view="history"><b>◷</b>Verlauf</button><button data-view="stats"><b>↗</b>Stats</button><button data-view="settings"><b>⚙</b>Mehr</button></nav>
+<div class="modal" id="exerciseModal"><div class="sheet"><div class="between"><h2 id="modalTitle">Übung</h2><button class="secondary small" onclick="closeExercise()">Schließen</button></div><label>Übungsname<input id="exName" placeholder="Name der Übung"></label><label>Muskelgruppe<select id="exGroup"><option>Brust</option><option>Rücken</option><option>Schultern</option><option>Bizeps</option><option>Trizeps</option><option>Beine</option><option>Bauch</option></select></label><label>Sätze<input id="exSets" type="number" min="1" max="8" value="3"></label><label>Wiederholungsbereich<input id="exReps" placeholder="z. B. 8–12"></label><label>Pause<input id="exRest" placeholder="z. B. 120 Sek."></label><label>Ausführung / Hinweise<textarea id="exNotes" rows="3"></textarea></label><label>Trainingstag zuordnen<select id="exPlan"></select></label><div class="footer-actions"><button onclick="saveExercise()">Speichern</button><button class="danger" id="deleteExerciseBtn" onclick="deleteCurrentExercise()">Übung löschen</button></div></div></div>
+<div class="modal" id="planModal"><div class="sheet"><div class="between"><h2>Trainingstag bearbeiten</h2><button class="secondary small" onclick="closePlanEditor()">Schließen</button></div><label>Name<input id="planName" placeholder="z. B. Tag 6 – Zusatz"></label><label>Schwerpunkt<input id="planFocus" placeholder="Muskelgruppen"></label><div class="footer-actions"><button onclick="savePlan()">Trainingstag speichern</button><button class="danger" id="deletePlanBtn" onclick="deletePlan()">Trainingstag löschen</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const KEY='ironTrackDataV3';
+const defaultPlans=[
+{id:'d1',name:'Tag 1 – Brust & Schultern',focus:'Brust, vordere/seitliche Schulter, Bauch',items:[['Brustpresse Maschine','Brust',3,'8–12','120 Sek.','Schulterblätter hinten halten; kontrolliert drücken.'],['Schrägbankdrücken Kurzhanteln','Brust',3,'8–12','120 Sek.','Bank leicht schräg; Hanteln kontrolliert absenken.'],['Butterfly Maschine','Brust',3,'10–15','75 Sek.','Arme leicht gebeugt; Brust bewusst anspannen.'],['Schulterdrücken Maschine','Schultern',3,'8–12','120 Sek.','Rumpf stabil; nicht ins Hohlkreuz ausweichen.'],['Seitheben Kurzhanteln','Schultern',3,'12–15','60 Sek.','Ellbogen leicht gebeugt; ohne Schwung.'],['Kabel-Crunch','Bauch',3,'12–15','60 Sek.','Rippen Richtung Becken ziehen.']]},
+{id:'d2',name:'Tag 2 – Rücken',focus:'Latissimus, mittlerer Rücken, hintere Schulter',items:[['Latzug zur Brust','Rücken',3,'8–12','120 Sek.','Zur oberen Brust ziehen; Schultern tief halten.'],['Brustgestütztes Rudern','Rücken',3,'8–12','120 Sek.','Brust am Polster; Ellbogen nach hinten führen.'],['Sitzendes Kabelrudern','Rücken',3,'10–12','90 Sek.','Aufrecht bleiben; nicht mit dem Oberkörper reißen.'],['Reverse Butterfly','Schultern',3,'12–15','60 Sek.','Arme nach außen führen; Nacken locker.'],['Face Pull','Schultern',2,'12–15','60 Sek.','Seil Richtung Stirn ziehen; Ellbogen hoch.']]},
+{id:'d3',name:'Tag 4 – Arme & Bauch',focus:'Bizeps, Trizeps, Rumpf',items:[['Bizepscurls Kurzhanteln','Bizeps',3,'8–12','75 Sek.','Oberarme ruhig halten.'],['Trizepsdrücken Kabel','Trizeps',3,'10–12','75 Sek.','Ellbogen am Körper fixieren.'],['Hammercurls','Bizeps',3,'10–12','75 Sek.','Neutraler Griff; ohne Schwung.'],['Trizepsstrecken über Kopf','Trizeps',2,'10–12','75 Sek.','Rumpf stabil halten.'],['Dead Bug','Bauch',3,'8–10 je Seite','60 Sek.','Lendenbereich kontrolliert am Boden halten.'],['Pallof Press','Bauch',2,'10–12 je Seite','60 Sek.','Nicht zur Seite drehen lassen.']]},
+{id:'d4',name:'Tag 5 – Beine',focus:'Quadrizeps, Beinbeuger, Gesäß, Waden',items:[['Beinpresse','Beine',3,'8–12','150 Sek.','Rücken am Polster; Bewegungsumfang kontrollieren.'],['Beinbeuger sitzend','Beine',3,'10–12','90 Sek.','Langsam ablassen; Becken stabil.'],['Beinstrecker','Beine',3,'10–15','75 Sek.','Oben kurz anspannen.'],['Hip Thrust','Beine',3,'8–12','120 Sek.','Becken kontrolliert strecken; nicht überstrecken.'],['Wadenheben stehend','Beine',3,'12–15','60 Sek.','Volle Dehnung und kontrolliertes Hochdrücken.']]}
+];
+const guides={
+'Brustpresse Maschine':['Sitz so einstellen, dass die Griffe etwa auf Brusthöhe sind.','Schulterblätter leicht nach hinten und unten ziehen.','Griffe kontrolliert nach vorne drücken und langsam zurückführen.'],
+'Schrägbankdrücken Kurzhanteln':['Bank leicht schräg einstellen und Hanteln neben der oberen Brust halten.','Hanteln kontrolliert nach oben drücken.','Langsam absenken und die Schulterposition stabil halten.'],
+'Butterfly Maschine':['Rücken an das Polster legen und Griffe auf Brusthöhe einstellen.','Arme mit leicht gebeugten Ellbogen vor der Brust zusammenführen.','Langsam öffnen, bis eine angenehme Dehnung entsteht.'],
+'Schulterdrücken Maschine':['Sitz so einstellen, dass die Griffe ungefähr auf Schulterhöhe starten.','Bauch anspannen und Griffe nach oben drücken.','Kontrolliert absenken, ohne ins Hohlkreuz zu fallen.'],
+'Seitheben Kurzhanteln':['Aufrecht stehen, Hanteln seitlich halten.','Arme mit leicht gebeugten Ellbogen bis etwa Schulterhöhe heben.','Langsam und ohne Schwung absenken.'],
+'Kabel-Crunch':['Vor dem Kabelzug knien und das Seil neben dem Kopf halten.','Bauch anspannen und den Oberkörper durch Einrollen nach unten bewegen.','Langsam wieder aufrichten.'],
+'Latzug zur Brust':['Stange etwas weiter als schulterbreit greifen.','Brust leicht anheben und Stange zur oberen Brust ziehen.','Arme kontrolliert wieder strecken lassen.'],
+'Brustgestütztes Rudern':['Brust am Polster lassen und Griffe mit gestreckten Armen greifen.','Ellbogen Richtung Hüfte nach hinten ziehen.','Langsam lösen, ohne den Oberkörper abzuheben.'],
+'Sitzendes Kabelrudern':['Aufrecht sitzen, Knie leicht gebeugt und Griff greifen.','Griff zum unteren Bauch ziehen, Ellbogen nah am Körper.','Arme langsam nach vorne führen.'],
+'Reverse Butterfly':['Brust am Polster halten und Griffe auf Schulterhöhe greifen.','Arme seitlich nach hinten führen.','Langsam in die Ausgangsposition zurückkehren.'],
+'Face Pull':['Seil auf Gesichtshöhe einstellen und mit beiden Händen greifen.','Seil Richtung Stirn ziehen und Hände auseinanderführen.','Langsam zurückgehen lassen.'],
+'Bizepscurls Kurzhanteln':['Aufrecht stehen, Oberarme dicht am Körper halten.','Hanteln durch Beugen der Ellbogen nach oben führen.','Langsam absenken.'],
+'Trizepsdrücken Kabel':['Ellbogen eng am Körper halten.','Griff nach unten drücken, bis die Arme fast gestreckt sind.','Kontrolliert wieder hochführen.'],
+'Hammercurls':['Hanteln im neutralen Griff halten.','Hanteln durch Beugen der Ellbogen nach oben führen.','Langsam absenken.'],
+'Trizepsstrecken über Kopf':['Eine Hantel mit beiden Händen über dem Kopf halten.','Ellbogen beugen und Hantel kontrolliert hinter den Kopf senken.','Arme wieder strecken.'],
+'Dead Bug':['Auf den Rücken legen, Arme nach oben und Beine in 90-Grad-Stellung.','Gegenüberliegenden Arm und Bein langsam strecken.','Zur Mitte zurückkehren und Seite wechseln.'],
+'Pallof Press':['Seitlich zum Kabelzug stehen und Griff vor der Brust halten.','Bauch anspannen und Hände gerade nach vorne drücken.','Kurz halten und kontrolliert zurückführen.'],
+'Beinpresse':['Füße etwa schulterbreit auf die Plattform stellen.','Plattform kontrolliert absenken, solange das Becken am Polster bleibt.','Über die ganze Fußsohle wieder nach oben drücken.'],
+'Beinbeuger sitzend':['Polster knapp oberhalb der Ferse einstellen.','Fersen nach unten und hinten ziehen.','Langsam in die Startposition zurückführen.'],
+'Beinstrecker':['Sitz und Rollenpolster passend einstellen.','Knie strecken und oben kurz anspannen.','Langsam absenken.'],
+'Hip Thrust':['Oberen Rücken am Polster abstützen und Füße hüftbreit aufstellen.','Becken anheben, bis Hüfte und Oberkörper ungefähr eine Linie bilden.','Gesäß anspannen und kontrolliert absenken.'],
+'Wadenheben stehend':['Fußballen auf die Plattform stellen und Fersen absenken.','Über die Fußballen möglichst hochdrücken.','Oben kurz halten und langsam absenken.']
+};
+const alternatives={
+'Brustpresse Maschine':[['Kurzhantel-Bankdrücken','Brust'],['Liegestütze','Brust'],['Kabel-Brustdrücken','Brust']],
+'Schrägbankdrücken Kurzhanteln':[['Schrägbankdrücken Maschine','Brust'],['Schrägbankdrücken Langhantel','Brust'],['Kabeldrücken von unten nach oben','Brust']],
+'Butterfly Maschine':[['Kabel-Flys','Brust'],['Kurzhantel-Flys','Brust'],['Liegestütze mit weitem Griff','Brust']],
+'Schulterdrücken Maschine':[['Schulterdrücken Kurzhanteln sitzend','Schultern'],['Arnold Press','Schultern'],['Landmine-Schulterdrücken','Schultern']],
+'Seitheben Kurzhanteln':[['Seitheben am Kabel','Schultern'],['Seitheben Maschine','Schultern'],['Einarmiges Seitheben am Kabel','Schultern']],
+'Kabel-Crunch':[['Crunch am Boden','Bauch'],['Crunch Maschine','Bauch'],['Reverse Crunch','Bauch']],
+'Latzug zur Brust':[['Assistierte Klimmzüge','Rücken'],['Enger Parallelgriff-Latzug','Rücken'],['Einarmiger Kabel-Latzug','Rücken']],
+'Brustgestütztes Rudern':[['Rudern Maschine mit Brustpolster','Rücken'],['Einarmiges Kurzhantelrudern','Rücken'],['T-Bar-Rudern brustgestützt','Rücken']],
+'Sitzendes Kabelrudern':[['Rudern Maschine','Rücken'],['Einarmiges Kabelrudern','Rücken'],['Kurzhantelrudern','Rücken']],
+'Reverse Butterfly':[['Reverse Flys Kurzhanteln','Schultern'],['Reverse Flys am Kabel','Schultern'],['Face Pull','Schultern']],
+'Face Pull':[['Reverse Butterfly','Schultern'],['Reverse Flys am Kabel','Schultern'],['Band Pull-Aparts','Schultern']],
+'Bizepscurls Kurzhanteln':[['Bizepscurls SZ-Stange','Bizeps'],['Bizepscurls am Kabel','Bizeps'],['Scott-Curls Maschine','Bizeps']],
+'Trizepsdrücken Kabel':[['Trizepsdrücken Seil','Trizeps'],['Trizepsstrecken über Kopf am Kabel','Trizeps'],['Trizeps-Kickbacks Kurzhantel','Trizeps']],
+'Hammercurls':[['Hammercurls am Seil','Bizeps'],['Cross-Body-Hammercurls','Bizeps'],['Hammercurls sitzend','Bizeps']],
+'Trizepsstrecken über Kopf':[['Trizepsstrecken über Kopf am Kabel','Trizeps'],['French Press Kurzhantel','Trizeps'],['Enges Bankdrücken','Trizeps']],
+'Dead Bug':[['Bird Dog','Bauch'],['Unterarmstütz','Bauch'],['Reverse Crunch','Bauch']],
+'Pallof Press':[['Pallof Press mit Band','Bauch'],['Seitstütz','Bauch'],['Kabel-Rotation kontrolliert','Bauch']],
+'Beinpresse':[['Goblet Squat','Beine'],['Hackenschmidt-Maschine','Beine'],['Bulgarian Split Squat','Beine']],
+'Beinbeuger sitzend':[['Beinbeuger liegend','Beine'],['Einbeiniger Kabel-Beinbeuger','Beine'],['Rumänisches Kreuzheben leicht','Beine']],
+'Beinstrecker':[['Beinstrecker einbeinig','Beine'],['Goblet Squat','Beine'],['Step-ups','Beine']],
+'Hip Thrust':[['Hip Thrust mit Langhantel','Beine'],['Glute Bridge','Beine'],['Kickbacks am Kabel','Beine']],
+'Wadenheben stehend':[['Wadenheben sitzend','Beine'],['Wadenheben an der Beinpresse','Beine'],['Einbeiniges Wadenheben','Beine']]
+};
+const clone=x=>JSON.parse(JSON.stringify(x));
+function loadData(){try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.workouts)){const d={workouts:[],custom:[],hidden:[],measurements:[],plans:clone(defaultPlans),...old};d.custom=Array.isArray(d.custom)?d.custom:[];d.hidden=Array.isArray(d.hidden)?d.hidden:[];d.measurements=d.measurements?.length?d.measurements:[{date:'22.11.2026',weight:98.9,muscle:48.2,fat:15.4}];d.plans=d.plans?.length?d.plans:clone(defaultPlans);d.workouts.forEach(w=>(w.entries||[]).forEach(e=>{if(Array.isArray(e.sets))e.sets=e.sets.map(s=>{if(typeof s==='string'){const m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:kg)?\s*[x×]\s*(\d+)/i);return m?{weight:+m[1].replace(',','.'),reps:+m[2]}:{weight:'',reps:''};}return s;});}));return d;}}catch(e){}return {workouts:[],custom:[],hidden:[],measurements:[{date:'22.11.2026',weight:98.9,muscle:48.2,fat:15.4}],plans:clone(defaultPlans)};}
+let data=loadData(),editingId=null,editingPlanId=null;
+const plans=()=>data.plans||defaultPlans;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){alert('Speichern nicht möglich. Bitte Speicherplatz prüfen.');}}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2100);}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function planItems(p){const built=(p.items||[]).map((x,i)=>({id:p.id+'-'+i,name:x[0],group:x[1],sets:x[2],reps:x[3],rest:x[4],notes:x[5],planId:p.id,builtIn:true})).filter(e=>!data.hidden.includes(e.id));const custom=data.custom.filter(e=>e.planId===p.id);const customNames=new Set(custom.map(e=>e.name.trim().toLowerCase()));const filteredBuilt=built.filter(e=>!customNames.has(e.name.trim().toLowerCase()));const seen=new Set();return filteredBuilt.concat(custom).filter(e=>{const k=e.id;if(seen.has(k))return false;seen.add(k);return true;});}
+function allExercises(){return plans().flatMap(p=>planItems(p));}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));({dashboard:renderDashboard,plan:renderPlan,session:renderSession,library:renderLibrary,history:renderHistory,stats:renderStats}[id]||(()=>{}))();}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+function isoWeek(d){let x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.setUTCDate(x.getUTCDate()+4-(x.getUTCDay()||7));let y=new Date(Date.UTC(x.getUTCFullYear(),0,1));return Math.ceil((((x-y)/86400000)+1)/7);}
+function parseSetValue(v){if(v&&typeof v==='object'){const w=v.weight===''||v.weight==null?NaN:Number(v.weight),r=v.reps===''||v.reps==null?NaN:Number(v.reps);return Number.isFinite(w)&&Number.isFinite(r)?{weight:w,reps:r}:null;}const m=String(v||'').match(/(\d+(?:[.,]\d+)?)\s*(?:kg)?\s*[x×]\s*(\d+)/i);return m?{weight:+m[1].replace(',','.'),reps:+m[2]}:null;}
+function getExerciseHistory(id){
+ const out=[];
+ for(const w of data.workouts){
+  const e=(w.entries||[]).find(x=>x.id===id);
+  if(!e)continue;
+  const sets=(e.sets||[]).map(parseSetValue).filter(Boolean);
+  if(sets.length)out.push({date:w.date,plan:w.plan,sets,rir:e.rir===''||e.rir==null?null:Number(e.rir)});
+ }
+ // Neueste Einheit sicher anhand des Datums zuerst anzeigen.
+ return out.sort((a,b)=>new Date(b.date)-new Date(a.date));
+}
+function repBounds(t){const n=String(t||'8-12').match(/\d+/g);return {min:n?+n[0]:8,max:n&&n[1]?+n[1]:(n?+n[0]:12)};}
+function progressionAdvice(id,repsText,setCount){
+ const h=getExerciseHistory(id),last=h[0],{min,max}=repBounds(repsText);
+ if(!last)return {kind:'info',title:'Noch keine Vergleichsdaten',message:'Für diese Übung gibt es noch keine gespeicherten Sätze. Wähle ein Gewicht, mit dem du den Zielbereich sauber und mit etwa 2–3 RIR erreichst.',suggestions:[]};
+ const sets=last.sets,old=sets[0].weight;
+ const step=old>=60?2.5:old>=25?1.25:old>=10?1:.5;
+ const allTop=sets.length>=setCount&&sets.every(x=>x.reps>=max);
+ const canIncrease=allTop&&last.rir!==null&&last.rir>=2;
+ const sameWeight=sets.every(x=>Math.abs(x.weight-old)<.001);
+ const suggestions=Array.from({length:setCount},(_,i)=>{
+  const prev=sets[Math.min(i,sets.length-1)];
+  const weight=canIncrease?Math.round((prev.weight+step)*100)/100:prev.weight;
+  const reps=canIncrease?min:Math.min(max,Math.max(min,prev.reps+1));
+  return {weight,reps};
+ });
+ let title='Empfehlung für heute',message='';
+ if(canIncrease){
+  message=`Letztes Training: ${sets.map(x=>`${x.weight} kg × ${x.reps}`).join(' · ')}. Alle ${setCount} Sätze erreichten ${max} Wiederholungen bei ${last.rir} RIR. Deshalb eine kleine Gewichtserhöhung testen und im unteren Wiederholungsbereich starten.`;
+ }else if(!sameWeight){
+  message=`Zuletzt wurden unterschiedliche Gewichte verwendet (${sets.map(x=>`${x.weight} kg × ${x.reps}`).join(' · ')}). Orientiere dich heute an den vorgeschlagenen Satzwerten und steigere nicht automatisch.`;
+ }else if(allTop&&last.rir!==null&&last.rir<2){
+  message=`Zuletzt ${old} kg und jeweils mindestens ${max} Wiederholungen, aber nur ${last.rir} RIR. Gewicht zunächst halten und sauber bestätigen.`;
+ }else if(allTop){
+  message=`Zuletzt wurde das obere Wiederholungsziel erreicht. Da keine RIR-Angabe vorliegt, Gewicht zunächst halten und RIR diesmal eintragen.`;
+ }else{
+  message=`Letztes Training: ${sets.map(x=>`${x.weight} kg × ${x.reps}`).join(' · ')}. Gewicht zunächst halten und die Wiederholungen schrittweise in Richtung ${max} steigern.`;
+ }
+ return {kind:canIncrease?'good':'info',title,message,suggestions,last};
+}
+function instructions(name){const a=guides[name];return `<ol class="steps">${(a||['Stabile Ausgangsposition einnehmen.','Die Zielmuskulatur kontrolliert bewegen und bewusst anspannen.','Langsam in die Ausgangsposition zurückkehren.']).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="mistake">Saubere, schmerzfreie Bewegung; keinen Schwung nutzen. Bei Beschwerden Übung abbrechen.</div>`;}
+// Menschliche Übungsillustrationen aus dem CC0-Datensatz Open Exercise Illustrations.
+// Die IDs zeigen direkt auf die passenden Start-/Endbilder im GitHub-Repository.
+const EXERCISE_IMAGE_IDS={
+'Brustpresse Maschine':'chest-press-machine',
+'Schrägbankdrücken Kurzhanteln':'incline-dumbbell-press',
+'Butterfly Maschine':'pec-deck',
+'Schulterdrücken Maschine':'overhead-press',
+'Seitheben Kurzhanteln':'lateral-raises',
+'Kabel-Crunch':'cable-crunch',
+'Latzug zur Brust':'lat-pulldown',
+'Brustgestütztes Rudern':'seated-machine-row',
+'Sitzendes Kabelrudern':'seated-cable-row',
+'Reverse Butterfly':'reverse-pec-deck',
+'Face Pull':'face-pull',
+'Bizepscurls Kurzhanteln':'dumbbell-bicep-curl',
+'Trizepsdrücken Kabel':'tricep-pushdowns',
+'Hammercurls':'hammer-curl',
+'Trizepsstrecken über Kopf':'overhead-triceps-extension',
+'Dead Bug':'dead-bug',
+'Pallof Press':'pallof-press',
+'Beinpresse':'leg-press',
+'Beinbeuger sitzend':'seated-leg-curl',
+'Beinstrecker':'leg-extension',
+'Hip Thrust':'hip-thrust',
+'Wadenheben stehend':'standing-calf-raise-machine'
+};
+const IMAGE_BASE='https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/';
+function imageId(name){
+ const direct=EXERCISE_IMAGE_IDS[name];
+ if(direct)return direct;
+ const n=String(name||'').toLowerCase();
+ const aliases=[
+ [/latzug|lat pulldown/,'lat-pulldown'],[/seitheben|lateral raise/,'lateral-raise'],
+ [/bizepscurl|biceps curl/,'dumbbell-bicep-curl'],[/hammer curl/,'hammer-curl'],
+ [/trizepsdrücken|rope pushdown|pushdown/,'triceps-pushdown'],
+ [/beinpresse|leg press/,'leg-press'],[/pallof/,'pallof-press'],[/dead bug/,'dead-bug'],
+ [/pec deck|butterfly/,'pec-deck'],[/schulterdrücken|overhead press/,'overhead-press'],
+ [/kabel.?crunch|cable crunch/,'cable-crunch'],[/hip thrust/,'smith-machine-hip-thrust'],
+ [/reverse butterfly|reverse pec/,'reverse-fly'],[/rudern|row/,'seated-machine-row'],
+ [/face pull/,'face-pull'],[/brustpresse|chest press/,'chest-press-machine'],
+ [/beinbeuger|leg curl/,'seated-leg-curl'],[/beinstrecker|leg extension/,'seated-knee-extension'],
+ [/wadenheben|calf raise/,'standing-calf-raise-machine']
+ ];
+ const found=aliases.find(([re])=>re.test(n));return found?found[1]:null;
+}
+function fallbackExerciseImage(img,name,phase){
+ const n=String(name||'').toLowerCase(),frame=phase?'end':'start';
+ const candidates=/brust|chest|butterfly|bankdrück/.test(n)?['chest-press-machine','incline-dumbbell-press','chest-press-machine']:
+ /rücken|rudern|latzug|face pull/.test(n)?['seated-machine-row','lat-pulldown','chest-press-machine']:
+ /schulter|seitheben/.test(n)?['overhead-press','lateral-raise','chest-press-machine']:
+ /bizeps|hammer/.test(n)?['dumbbell-bicep-curl','alternating-dumbbell-curl','chest-press-machine']:
+ /trizeps/.test(n)?['overhead-triceps-extension','cable-overhead-triceps-extension','chest-press-machine']:
+ /bein|waden|hip thrust/.test(n)?['leg-press','seated-leg-curl','chest-press-machine']:
+ /bauch|crunch|dead bug|pallof/.test(n)?['cable-crunch','pallof-press','chest-press-machine']:
+ ['chest-press-machine','leg-press','chest-press-machine'];
+ let idx=Number(img.dataset.fallbackIndex||0);
+ if(idx>=candidates.length){img.onerror=null;img.style.display='none';const f=img.nextElementSibling;if(f)f.style.display='block';return;}
+ img.dataset.fallbackIndex=String(idx+1);
+ img.src=IMAGE_BASE+candidates[idx]+'/'+frame+'.webp';
+}
+function illustration(name,phase){
+ const id=imageId(name),frame=phase?'end':'start';
+ const src=IMAGE_BASE+(id||'chest-press-machine')+'/'+frame+'.webp';
+ return `<div class="exercise-frame"><img src="${src}" alt="${esc(name)} – ${phase?'Endposition':'Startposition'}" loading="lazy" onerror="fallbackExerciseImage(this,'${esc(name).replace(/'/g,"&#39;")}',${phase?'true':'false'})"><div class="img-fallback">Auch das Ersatzbild ist nicht erreichbar. Bitte Internetverbindung prüfen.</div><span>${phase?'Endposition':'Startposition'}</span></div>`;
+}
+function frames(name){return `<div class="exercise-frames">${illustration(name,false)}${illustration(name,true)}</div>`;}
+function altList(name){return alternatives[name]||[['Alternative am Kabel','Brust'],['Maschinenvariante','Brust']];}
+function renderDashboard(){const now=new Date(),w=data.workouts.filter(x=>{const d=new Date(x.date);return d.getFullYear()===now.getFullYear()&&isoWeek(d)===isoWeek(now);});document.getElementById('weekCount').textContent=Math.min(4,w.length)+'/4';document.getElementById('totalCount').textContent=data.workouts.length;const latest=data.measurements[data.measurements.length-1];if(latest){document.getElementById('dashWeight').innerHTML=`${Number(latest.weight).toLocaleString('de-DE')} <small>kg</small>`;document.getElementById('dashFat').innerHTML=`${Number(latest.fat).toLocaleString('de-DE')} <small>%</small>`;document.getElementById('statMuscle').textContent=(latest.muscle||0).toLocaleString('de-DE')+' kg';}const n=plans()[data.workouts.length%plans().length]||plans()[0];document.getElementById('nextWorkout').innerHTML=n?`<h3>${esc(n.name)}</h3><p class="muted">${esc(n.focus)}</p><button onclick="showView('session')">Training beginnen</button>`:'Noch kein Trainingstag angelegt.';const done=allExercises().filter(e=>getExerciseHistory(e.id).length),good=done.filter(e=>progressionAdvice(e.id,e.reps,e.sets).kind==='good').length;document.getElementById('dashboardAnalysis').innerHTML=done.length?`<b class="status-good">${good}</b> Steigerungen möglich · ${done.length} Übungen mit Trainingsdaten`:'Nach deinen ersten gespeicherten Einheiten erscheint hier deine Leistungsanalyse.';document.getElementById('cycleBadge').textContent=['Woche 1 · Ramp-up','Woche 2 · Overload','Woche 3 · Deload'][data.workouts.length%3];}
+function exerciseCard(e,mode='library'){const id=esc(e.id),name=esc(e.name),advice=progressionAdvice(e.id,e.reps,e.sets),alts=altList(e.name);return `<div class="exercise" data-exercise-id="${id}"><button class="accordion-toggle" onclick="toggleExercise(this)"><span><b>${name}</b><span class="tiny" style="display:block">${esc(e.group)} · ${e.sets} Sätze · ${esc(e.reps)} Wdh.${mode==='library'?' · '+esc(plans().find(p=>p.id===e.planId)?.name||''):''}</span></span><span class="arrow">⌄</span></button><div class="exercise-body">${frames(e.name)}<p class="muted">${esc(e.notes||'')}</p>${instructions(e.name)}<div class="altbox"><b>Alternativen (für die nächste Einheit auswählen)</b><select class="altselect"><option value="">Alternative auswählen …</option>${alts.map((a,i)=>`<option value="${i}">${esc(a[0])}</option>`).join('')}</select><button class="secondary small" onclick="replaceExerciseWithAlternative(this)">Übung dauerhaft ersetzen</button><p class="tiny">Im Trainingsplan wird die ausgewählte Übung dauerhaft ersetzt.</p></div>${mode==='library'?`<div class="footer-actions"><button class="secondary small" onclick="openExercise('${id}')">Bearbeiten</button></div>`:`<div class="progression"><strong>${advice.title}</strong>${advice.message}</div>`}</div></div>`;}
+function toggleExercise(btn){btn.closest('.exercise').classList.toggle('open');}
+function replaceExerciseWithAlternative(btn){const card=btn.closest('.exercise'),id=card.dataset.exerciseId,sel=card.querySelector('.altselect');if(sel.value===''){toast('Bitte zuerst eine Alternative auswählen.');return;}const current=allExercises().find(e=>e.id===id),alt=altList(current?.name||card.querySelector('.accordion-toggle b').textContent)[Number(sel.value)];if(!current||!alt)return;const replacement={...current,id:'custom-'+Date.now(),name:alt[0],group:alt[1]||current.group,builtIn:false};if(current.builtIn)data.hidden.push(current.id);else data.custom=data.custom.filter(e=>e.id!==current.id);data.custom.push(replacement);save();renderLibrary();renderPlan();renderSession();toast('Übung im Trainingsplan ersetzt.');}
+function renderPlan(){document.getElementById('planContent').innerHTML=plans().map(p=>{const items=planItems(p);return `<div class="card"><div class="between"><div><h2>${esc(p.name)}</h2><p class="tiny">${esc(p.focus)}</p></div><button class="secondary small" onclick="openPlanEditor('${esc(p.id)}')">Bearbeiten</button></div>${items.map(e=>exerciseCard(e,'plan')).join('')||'<p class="muted">Noch keine Übungen zugeordnet. Füge Übungen über die Bibliothek hinzu.</p>'}</div>`;}).join('');}
+function renderSession(){const sel=document.getElementById('sessionDay'),old=sel.value;sel.innerHTML=plans().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(old&&plans().some(p=>p.id===old))sel.value=old;renderSessionContent();}
+function renderSessionContent(){const p=plans().find(x=>x.id===document.getElementById('sessionDay').value)||plans()[0];if(!p){document.getElementById('sessionContent').innerHTML='<p class="empty">Lege zuerst einen Trainingstag an.</p>';return;}document.getElementById('sessionContent').innerHTML=planItems(p).map(e=>{const id=e.id,ad=progressionAdvice(id,e.reps,e.sets);return sessionExerciseMarkup(e,ad);}).join('')||'<p class="empty">Diesem Trainingstag sind noch keine Übungen zugeordnet. Füge sie in der Übungsbibliothek hinzu.</p>';}
+function sessionExerciseMarkup(e,ad){const alts=altList(e.name);return `<div class="exercise" data-ex="${esc(e.id)}" data-name="${esc(e.name)}" data-reps="${esc(e.reps)}" data-count="${Number(e.sets)||3}" data-rest="${esc(e.rest||"90 Sek.")}"><button class="accordion-toggle" onclick="startTrainingTimer();toggleExercise(this)"><span><b>${esc(e.name)}</b><span class="tiny" style="display:block">${e.sets} Sätze · Ziel ${esc(e.reps)} · Pause ${esc(e.rest)}</span></span><span class="arrow">⌄</span></button><div class="exercise-body">${frames(e.name)}<p>${esc(e.notes||'')}</p>${instructions(e.name)}<div class="altbox"><b>Alternative für diese Einheit</b><select class="altselect"><option value="">Keine Alternative</option>${alts.map((a,j)=>`<option value="${j}">${esc(a[0])}</option>`).join('')}</select><button class="secondary small" onclick="chooseSessionAlternative(this)">Alternative einsetzen</button></div><div class="progression"><strong>${ad.title}</strong><p>${ad.message}</p>${ad.suggestions?.length?`<div class="tiny" style="margin-top:7px"><b>Dein Vorschlag für heute:</b><br>${ad.suggestions.map((v,i)=>`Satz ${i+1}: ${v.weight} kg × ${v.reps} Wdh.`).join(' · ')}<br><span>Die Werte sind vorausgefüllt, aber jederzeit änderbar.</span></div>`:''}</div><div class="rest-actions"><button class="secondary small" onclick="startRestTimerForExercise(this)">Pause starten · ${esc(e.rest||"90 Sek.")}</button></div><div class="sets">${Array.from({length:Number(e.sets)||3},(_,j)=>{const sug=ad.suggestions?.[j];return `<div class="setbox"><b>Satz ${j+1}</b><label>Gewicht (kg)<input class="weightinput" type="number" min="0" step="0.5" inputmode="decimal" placeholder="z. B. 40" value="${sug?esc(sug.weight):''}"></label><label>Wiederholungen<input class="repinput" type="number" min="0" step="1" inputmode="numeric" placeholder="z. B. 12" value="${sug?esc(sug.reps):''}"></label></div>`;}).join('')}</div><label>RIR – Wiederholungen in Reserve<input type="number" min="0" max="10" class="rir" placeholder="z. B. 2"></label></div></div>`;}
+
+// Timer: elapsed workout clock + manually started rest countdown.
+let trainingStartedAt=null,trainingElapsedBefore=0,trainingInterval=null;
+let restEndsAt=null,restInterval=null,restRemaining=0,activeRestSeconds=90;
+function fmtClock(sec){sec=Math.max(0,Math.floor(sec));const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),z=sec%60;return [h,m,z].map(v=>String(v).padStart(2,'0')).join(':');}
+function fmtRest(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');}
+function updateTrainingClock(){const sec=trainingElapsedBefore+(trainingStartedAt?Math.floor((Date.now()-trainingStartedAt)/1000):0);document.getElementById('trainingTimer').textContent=fmtClock(sec);}
+function startTrainingTimer(){if(trainingStartedAt)return;trainingStartedAt=Date.now();document.getElementById('trainingTimerBox').classList.add('timer-running');document.getElementById('startTrainingBtn').textContent='Läuft';document.getElementById('pauseTrainingBtn').textContent='Anhalten';if(!trainingInterval)trainingInterval=setInterval(updateTrainingClock,500);updateTrainingClock();toast('Trainingstimer gestartet.');}
+function pauseTrainingTimer(){if(!trainingStartedAt)return;trainingElapsedBefore+=Math.floor((Date.now()-trainingStartedAt)/1000);trainingStartedAt=null;document.getElementById('trainingTimerBox').classList.remove('timer-running');document.getElementById('startTrainingBtn').textContent='Weiter';updateTrainingClock();}
+function elapsedTrainingSeconds(){return trainingElapsedBefore+(trainingStartedAt?Math.floor((Date.now()-trainingStartedAt)/1000):0);}
+function parseRestSeconds(value){const n=String(value||'90').match(/\d+/);return Math.max(10,Math.min(600,Number(n?.[0]||90)));}
+function startRestTimerForExercise(btn){const card=btn.closest('.exercise');activeRestSeconds=parseRestSeconds(card?.dataset.rest);startRestTimer(activeRestSeconds,card?.dataset.name||'');}
+function startRestTimerFromCurrent(){startRestTimer(activeRestSeconds,'');}
+let restAudioContext=null;
+function unlockRestAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!restAudioContext){restAudioContext=new C();}if(restAudioContext?.state==='suspended')restAudioContext.resume();}catch(e){}}
+function startRestTimer(seconds,label){unlockRestAudio();if(!trainingStartedAt&&!trainingElapsedBefore)startTrainingTimer();stopRestTimer(false);restRemaining=seconds;restEndsAt=Date.now()+seconds*1000;document.getElementById('restTimerBox').classList.add('timer-running');document.getElementById('restTimerHint').textContent=(label?label+' · ':'')+'Pause läuft';document.getElementById('restTimer').textContent=fmtRest(seconds);restInterval=setInterval(tickRestTimer,250);}
+function tickRestTimer(){restRemaining=Math.max(0,Math.ceil((restEndsAt-Date.now())/1000));document.getElementById('restTimer').textContent=fmtRest(restRemaining);if(restRemaining<=0){clearInterval(restInterval);restInterval=null;restEndsAt=null;document.getElementById('restTimerBox').classList.remove('timer-running');document.getElementById('restTimerHint').textContent='Pause beendet – weiter geht’s!';playRestAlarm();toast('Pause beendet! Weiter mit dem nächsten Satz.');}}
+function stopRestTimer(reset=true){if(restInterval)clearInterval(restInterval);restInterval=null;restEndsAt=null;document.getElementById('restTimerBox').classList.remove('timer-running');if(reset){restRemaining=0;document.getElementById('restTimer').textContent='00:00';document.getElementById('restTimerHint').textContent='Pausentimer gestoppt';}}
+function playRestAlarm(){try{const ctx=restAudioContext;if(ctx){if(ctx.state==='suspended')ctx.resume();[0,0.28,0.56].forEach((delay)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.setValueAtTime(0.0001,ctx.currentTime+delay);gain.gain.exponentialRampToValueAtTime(0.22,ctx.currentTime+delay+0.02);gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+delay+0.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+delay);osc.stop(ctx.currentTime+delay+0.2);});}}catch(e){}try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,400]);}catch(e){}}
+
+document.getElementById('sessionDay').addEventListener('change',renderSessionContent);
+function chooseSessionAlternative(btn){const card=btn.closest('.exercise'),sel=card.querySelector('.altselect');if(sel.value===''){toast('Keine Alternative ausgewählt.');return;}const alt=altList(card.dataset.name)[Number(sel.value)];if(!alt)return;const newId='alt-'+slug(alt[0]);card.dataset.ex=newId;card.dataset.name=alt[0];card.dataset.reps='8–12';card.querySelector('.accordion-toggle b').textContent=alt[0];card.querySelector('.accordion-toggle .tiny').textContent='Alternative · gleiche Satzanzahl · Ziel 8–12 · Pause wie zuvor';card.querySelector('.exercise-body > p').textContent='Alternative Übung – starte konservativ und mit sauberer Technik.';card.querySelector('.progression').innerHTML='<strong>Alternative Übung</strong>Nutze zunächst ein leichtes Gewicht und dokumentiere deine Leistung.';card.querySelectorAll('.setbox input').forEach(i=>i.value='');sel.value='';toast('Alternative wurde für diese Einheit eingesetzt.');}
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-');}
+document.getElementById('saveWorkout').onclick=()=>{const p=plans().find(x=>x.id===document.getElementById('sessionDay').value)||plans()[0],cards=[...document.querySelectorAll('#sessionContent .exercise')],entries=cards.map(c=>({id:c.dataset.ex,name:c.dataset.name,sets:[...c.querySelectorAll('.setbox')].map(b=>({weight:b.querySelector('.weightinput').value===''?'':Number(b.querySelector('.weightinput').value),reps:b.querySelector('.repinput').value===''?'':Number(b.querySelector('.repinput').value)})),rir:c.querySelector('.rir')?.value??''}));if(!entries.some(e=>e.sets.some(s=>s.weight!==''&&s.reps!==''))){toast('Bitte mindestens Gewicht und Wiederholungen für einen Satz eintragen.');return;}data.workouts.unshift({date:new Date().toISOString(),plan:p?.name||'Training',planId:p?.id||'',durationSec:elapsedTrainingSeconds(),entries});save();toast('Training gespeichert!');pauseTrainingTimer();stopRestTimer();renderDashboard();renderSessionContent();};
+function renderLibrary(){const q=(document.getElementById('searchExercise').value||'').toLowerCase();document.getElementById('libraryContent').innerHTML=allExercises().filter(e=>e.name.toLowerCase().includes(q)||e.group.toLowerCase().includes(q)).map(e=>exerciseCard(e,'library')).join('')||'<div class="empty">Keine Übungen gefunden.</div>';}
+document.getElementById('searchExercise').addEventListener('input',renderLibrary);
+function fillPlanSelect(selected){document.getElementById('exPlan').innerHTML=plans().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');if(selected)document.getElementById('exPlan').value=selected;}
+function openExercise(id){editingId=id||null;const e=id?allExercises().find(x=>x.id===id):null;document.getElementById('modalTitle').textContent=e?'Übung bearbeiten':'Neue Übung';document.getElementById('exName').value=e?.name||'';document.getElementById('exGroup').value=e?.group||'Brust';document.getElementById('exSets').value=e?.sets||3;document.getElementById('exReps').value=e?.reps||'8–12';document.getElementById('exRest').value=e?.rest||'90 Sek.';document.getElementById('exNotes').value=e?.notes||'';fillPlanSelect(e?.planId||plans()[0]?.id);document.getElementById('deleteExerciseBtn').classList.toggle('hidden',!e);document.getElementById('exerciseModal').classList.add('show');}
+function closeExercise(){document.getElementById('exerciseModal').classList.remove('show');}
+function saveExercise(){const name=document.getElementById('exName').value.trim();if(!name){toast('Bitte Übungsnamen eingeben.');return;}const planId=document.getElementById('exPlan').value,entry={id:editingId||'custom-'+Date.now(),name,group:document.getElementById('exGroup').value,sets:Math.min(8,Math.max(1,+document.getElementById('exSets').value||3)),reps:document.getElementById('exReps').value||'8–12',rest:document.getElementById('exRest').value||'90 Sek.',notes:document.getElementById('exNotes').value,planId,builtIn:false};if(editingId){const c=data.custom.findIndex(x=>x.id===editingId);if(c>=0){data.custom[c]=entry;}else{const old=allExercises().find(x=>x.id===editingId);if(old?.builtIn){data.hidden.push(old.id);entry.id='custom-'+Date.now();data.custom.push(entry);}else data.custom.push(entry);}}else data.custom.push(entry);save();closeExercise();renderLibrary();renderPlan();renderSession();toast('Übung gespeichert und dem Trainingstag zugeordnet.');}
+function deleteCurrentExercise(){if(!editingId||!confirm('Übung wirklich löschen?'))return;const e=allExercises().find(x=>x.id===editingId);if(e?.builtIn)data.hidden.push(e.id);data.custom=data.custom.filter(x=>x.id!==editingId);save();closeExercise();renderLibrary();renderPlan();renderSession();toast('Übung gelöscht.');}
+function openPlanEditor(id){editingPlanId=id||null;const p=id?plans().find(x=>x.id===id):null;document.getElementById('planName').value=p?.name||'';document.getElementById('planFocus').value=p?.focus||'';document.getElementById('deletePlanBtn').classList.toggle('hidden',!p);document.getElementById('planModal').classList.add('show');}
+function closePlanEditor(){document.getElementById('planModal').classList.remove('show');}
+function savePlan(){const name=document.getElementById('planName').value.trim();if(!name){toast('Bitte einen Namen eingeben.');return;}if(editingPlanId){const p=plans().find(x=>x.id===editingPlanId);if(p){p.name=name;p.focus=document.getElementById('planFocus').value;}}else plans().push({id:'day-'+Date.now(),name,focus:document.getElementById('planFocus').value,items:[]});save();closePlanEditor();renderPlan();renderSession();renderLibrary();toast('Trainingstag gespeichert.');}
+function deletePlan(){if(!editingPlanId||plans().length<=1){toast('Mindestens ein Trainingstag muss bleiben.');return;}if(!confirm('Trainingstag und zugeordnete eigene Übungen wirklich löschen?'))return;data.plans=data.plans.filter(p=>p.id!==editingPlanId);data.custom=data.custom.filter(e=>e.planId!==editingPlanId);save();closePlanEditor();renderPlan();renderSession();renderLibrary();toast('Trainingstag gelöscht.');}
+function renderHistory(){document.getElementById('historyContent').innerHTML=data.workouts.length?data.workouts.map(w=>`<div class="card"><div class="between"><b>${esc(w.plan)}</b><span class="tiny">${new Date(w.date).toLocaleString('de-DE')}</span></div>${(w.entries||[]).map(e=>`<div class="history-item"><b>${esc(e.name||e.id)}</b><div class="tiny">${(e.sets||[]).map((s,i)=>{const v=parseSetValue(s);return v?`S${i+1}: ${v.weight} kg × ${v.reps}`:''}).filter(Boolean).join(' · ')} ${e.rir!==''&&e.rir!=null?' · RIR '+esc(e.rir):''}</div></div>`).join('')}<button class="danger small" onclick="deleteWorkout('${esc(w.date)}')">Eintrag löschen</button></div>`).join(''):'<div class="empty">Noch keine Trainings gespeichert.</div>';}
+function deleteWorkout(date){if(confirm('Trainingseintrag löschen?')){data.workouts=data.workouts.filter(x=>x.date!==date);save();renderHistory();renderDashboard();renderStats();}}
+function renderStats(){const m=data.measurements||[];document.getElementById('measurements').innerHTML=m.map(x=>`<div class="history-item">${esc(x.date)}: <b>${x.weight} kg</b> · Muskelmasse ${x.muscle} kg · Körperfett ${x.fat}%</div>`).join('');const rows=allExercises().map(e=>{const h=getExerciseHistory(e.id);if(!h.length)return '';const l=h[0],a=progressionAdvice(e.id,e.reps,e.sets);return `<div class="exercise"><b>${esc(e.name)}</b><p>Letztes Training: ${l.sets.map(s=>`${s.weight} kg × ${s.reps}`).join(' · ')}</p><div class="progression"><strong>${a.title}</strong>${a.message}</div><div class="tiny">${h.length} dokumentierte Einheiten</div></div>`;}).join('');document.getElementById('progressContent').innerHTML=rows||'<p class="muted">Speichere Trainings, um deinen Fortschritt zu sehen.</p>';document.getElementById('deloadAnalysis').textContent=data.workouts.length>=6?'Beobachte Schlaf, Motivation und Leistung. Bei anhaltender Müdigkeit kann eine Deload-Woche mit etwa halb so vielen Arbeitssätzen sinnvoll sein.':'Noch nicht genügend Trainingsdaten für eine Belastungsanalyse.';}
+function addMeasurement(){const weight=prompt('Körpergewicht in kg?');if(weight===null)return;const muscle=prompt('Skelettmuskelmasse in kg?',''),fat=prompt('Körperfett in %?','');if(!Number.isFinite(+weight)||+weight<=0){toast('Bitte ein gültiges Gewicht eingeben.');return;}data.measurements.push({date:new Date().toLocaleDateString('de-DE'),weight:+weight,muscle:+muscle||0,fat:+fat||0});save();renderStats();renderDashboard();}
+function exportData(){const a=document.createElement('a'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='iron-track-backup.json';a.click();URL.revokeObjectURL(a.href);}
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.workouts)||!Array.isArray(d.custom))throw new Error('Ungültige Datei');data={...data,...d};data.plans=data.plans?.length?data.plans:clone(defaultPlans);data.hidden=data.hidden||[];data.measurements=data.measurements||[];save();toast('Daten importiert.');renderDashboard();updateViews();}catch(err){alert('Datei konnte nicht gelesen werden.');}e.target.value='';};
+renderDashboard();updateViews();
+function updateViews(){renderPlan();renderSession();renderLibrary();}
+</script>
+</body></html>
